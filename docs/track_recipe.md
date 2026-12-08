@@ -213,7 +213,7 @@ trim corrections. Costs ~25 s per device.
   exclusively. Generators using `time` silently collapse all notes
   to t=0.
 - **Live restart for Remote Script changes**: any edit to
-  `live_remote_script/__init__.py` requires deploying to
+  the Remote Script (now in ../lom-bridge) requires deploying to
   `/c/ProgramData/Ableton/Live 12 Suite/Resources/MIDI Remote
   Scripts/ThelmicLive/__init__.py` and a full Live restart. Toggling
   the Control Surface to None and back sometimes works; quitting

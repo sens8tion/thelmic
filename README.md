@@ -123,11 +123,12 @@ These are designed to be loaded as a system-prompt addendum for any future LLM d
 
 ### 1. Install the Remote Script
 
+The Remote Script and the client now live in their own repository, `lom-bridge` (beside this one; shared with
+mindstream). From there, with Live quit:
+
 ```bash
-# Windows
-cp -r thelmic/live_remote_script "C:/ProgramData/Ableton/Live <ver>/Resources/MIDI Remote Scripts/ThelmicLive"
-# macOS
-cp -r thelmic/live_remote_script "/Applications/Ableton Live <ver>.app/Contents/App-Resources/MIDI Remote Scripts/ThelmicLive"
+python scripts/deploy_remote_script.py      # every Live install found; --check only reports
+pip install -e ../lom-bridge                # from this folder: the client thelmic.live_channel hands back
 ```
 
 Restart Live → Preferences → Link/Tempo/MIDI → set a Control Surface slot to `ThelmicLive`. You'll see "ThelmicLive listening on 9878" briefly in the status bar.

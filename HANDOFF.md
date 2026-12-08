@@ -70,8 +70,7 @@ thelmic/
       lifecycle.py     ← setup / pull / compose / mix / prepare / preview hooks
     ambient_drone/  stub
     idm_glitch/     stub
-  live_channel.py            LOM TCP client (port 9878, async, priority+bulk queues)
-  live_remote_script/        Live MIDI Remote Script — REQUIRES LIVE RESTART after edit
+  live_channel.py            the old name for lom_bridge.channel (the LOM client and Remote Script now live in ../lom-bridge)
   mediated_session.py        open_session() — canonical entry, auto-logs
   session_log.py             SessionLog — chat/action/snapshot/feedback capture
   agent_helpers.py           DEPRECATED — back-compat shim only
@@ -124,11 +123,10 @@ python scripts/run_pack.py dnb_jungle [--phases p1,p2,...] [--skip-drops]
 
 ## What requires a Live restart
 
-ANY change to `thelmic/live_remote_script/__init__.py` requires a full Live restart (closing the project isn't enough — Live caches at the Python interpreter level). Deploy via:
+ANY change to the Remote Script (now `lom_bridge/remote_script/__init__.py` in ../lom-bridge) requires a full Live restart (closing the project isn't enough — Live caches at the Python interpreter level). Deploy from lom-bridge via:
 
 ```bash
-cp thelmic/live_remote_script/__init__.py "/c/ProgramData/Ableton/Live 12 Suite/Resources/MIDI Remote Scripts/ThelmicLive/__init__.py"
-rm -rf "/c/ProgramData/Ableton/Live 12 Suite/Resources/MIDI Remote Scripts/ThelmicLive/__pycache__"
+python scripts/deploy_remote_script.py
 ```
 
 Then **fully quit and reopen Live**.
